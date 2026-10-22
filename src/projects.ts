@@ -55,7 +55,7 @@ export const projects: Project[] = [
     about: [
       'Hovstaspelet är gjort för dem som bor i Hovsta, både barn och vuxna. Det ska gå att spela för en sexåring, och de vuxna ska känna igen sig. Man går, springer, cyklar och åker buss i en by som liknar den riktiga, med skolan, kyrkan, affären och pizzerian.',
       'Spelet börjar med att någon flyger över kullarna en natt. På morgonen dyker ett suddigt foto upp i grannarnas grupp, och ingen vet vem det var. I läget Äventyr tar man reda på det tillsammans med kompisen Holger. Man frågar folk i byn och letar ledtrådar. I läget Lek fritt är hela byn öppen från början.',
-      'Det första som byggdes var en karta i 3D den 14 oktober. Nio dagar och nästan tusen commits senare släpps spelet. Det är gratis, behöver inget konto och fungerar i mobilen och på datorn.',
+      'Det första som byggdes var en karta i 3D den 14 oktober. Nio dagar och nästan tusen commits senare släpps spelet. Det är gratis, behöver inget konto och fungerar i mobilen och på datorn. Ingen som spelar kan spåras.',
     ],
     cool: [
       { icon: 'Bus', title: 'Bussen går på riktigt', text: 'Linje 5 och regionbussarna kör sina riktiga vägar och stannar vid riktiga hållplatser. Tidtabellen är Länstrafikens, från Trafiklabs öppna data. Man kan kliva på och åka med. Var bussen är räknas fram ur klockan, så två spelare ser samma buss på samma ställe.' },
@@ -84,7 +84,8 @@ export const projects: Project[] = [
         { icon: 'Gauge', title: '60 bilder per sekund i mobilen', text: 'Det som står still slås ihop till få 3D-objekt, och träden ritas många på en gång. Det tunga räknas ut redan när spelet byggs, så mobilen slipper. Hinner enheten ändå inte med, sänker spelet upplösningen och skuggorna.' },
         { icon: 'WifiOff', title: 'Fungerar utan nät', text: 'Spelet går att lägga på hemskärmen och fungerar utan nät efter första besöket.' },
         { icon: 'RefreshCw', title: 'Nya versioner som inte stör', text: 'Jag kan lägga ut en ny version medan folk spelar. Spelet byter bara i ett lugnt läge, till exempel på startbilden eller när man kommer tillbaka efter en lång stund, aldrig mitt i en lek. Gamla versioners filer sparas, så att en sida som redan är öppen fortsätter att fungera.' },
-        { icon: 'Bug', title: 'Felrapporter med hela läget', text: 'Testpiloterna kan rapportera ett fel direkt i spelet. Rapporten får med en skärmbild och hela läget: platsen, klockan, vädret och hur långt man kommit. På adminsidan ser jag rapporterna och statistik utan cookies.' },
+        { icon: 'Bug', title: 'Felrapporter med hela läget', text: 'Testpiloterna kan rapportera ett fel direkt i spelet. Rapporten får med en skärmbild och hela läget: platsen, klockan, vädret och hur långt man kommit. På adminsidan ser jag rapporterna och hur många som spelar.' },
+        { icon: 'EyeOff', title: 'Ingen kan spåras', text: 'Spelet har inga cookies, inget konto och inga spårare från andra. Statistiken sparar ingen IP-adress och ingen webbläsare, bara om det är en mobil eller en dator. Varje flik får ett slumptal som glöms när den stängs. Vädret och bibliotekets tider hämtas via spelets egen server, så Yr ser aldrig vem som spelar. Sparfilen följer en spelkod och har inga personuppgifter.' },
         { icon: 'Palette', title: 'Lite gladare färger', text: 'Varje färg i världen görs lite klarare och ljusare när den ritas, så att byn känns lekfull. Ingen färglista behövde ändras för det.' },
       ],
     },
