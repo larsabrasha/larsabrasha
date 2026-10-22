@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { CSSProperties, ReactNode } from 'react'
 import { Calculator, Disc3, Thermometer, icons, type LucideProps } from 'lucide-react'
-import { extras, projects, type Extra, type Project, type Shot } from './projects.ts'
+import { extras, projects, type Card, type Extra, type Project, type Shot } from './projects.ts'
 
 // Rendered to inline SVG at build time, so the icons cost no JavaScript.
 const ICONS: Record<Extra['icon'], (props: LucideProps) => ReactNode> = { weight: BathroomScale, calculator: Calculator, disc: Disc3, thermometer: Thermometer }
@@ -261,7 +261,7 @@ export function Home() {
   return (
     <Document
       title="Lars Arvidsson – projekt"
-      description="Saker jag har byggt på fritiden: en 3D-app för möbelsnickeri, en pralinbutik, en pianoapp, ett presentationsprogram för kyrkor och en träningslogg."
+      description="Saker jag har byggt på fritiden: ett äventyrsspel om Hovsta, en 3D-app för möbelsnickeri, en pralinbutik, en pianoapp, ett presentationsprogram för kyrkor och en träningslogg."
       path="/"
       image="/bilder/bygg/01-start.webp"
     >
@@ -354,6 +354,30 @@ function Devices({ shots }: { shots: Shot[] }) {
   )
 }
 
+/** A grid of cards with an icon, a title and a short text, e.g. the fun parts under the hood. */
+function Cards({ title, text, cards }: { title: string; text?: string; cards: Card[] }) {
+  return (
+    <section className="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
+      <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
+      {text && <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{text}</p>}
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        {cards.map((c) => {
+          const Icon = icons[c.icon]
+          return (
+            <div key={c.title} className="reveal rounded-2xl bg-soft p-6 sm:p-8">
+              <span className="grid size-11 place-items-center rounded-xl bg-panel text-accent ring-1 ring-line">
+                <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight">{c.title}</h3>
+              <p className="mt-2 leading-relaxed text-ink/85">{c.text}</p>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export function ProjectPage({ p }: { p: Project }) {
   const i = projects.indexOf(p)
   const next = projects[(i + 1) % projects.length]!
@@ -389,23 +413,8 @@ export function ProjectPage({ p }: { p: Project }) {
             </div>
           </section>
 
-          <section className="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
-            <h2 className="text-3xl font-bold tracking-tight">Det roliga under huven</h2>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              {p.cool.map((c) => {
-                const Icon = icons[c.icon]
-                return (
-                  <div key={c.title} className="reveal rounded-2xl bg-soft p-6 sm:p-8">
-                    <span className="grid size-11 place-items-center rounded-xl bg-panel text-accent ring-1 ring-line">
-                      <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 text-xl font-semibold tracking-tight">{c.title}</h3>
-                    <p className="mt-2 leading-relaxed text-ink/85">{c.text}</p>
-                  </div>
-                )
-              })}
-            </div>
-          </section>
+          <Cards title="Det roliga under huven" cards={p.cool} />
+          {p.tools && <Cards title={p.tools.title} text={p.tools.text} cards={p.tools.cards} />}
 
           {p.trio && (
             <section className="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
