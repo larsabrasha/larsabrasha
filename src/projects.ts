@@ -75,7 +75,7 @@ export const projects: Project[] = [
       title: 'Hur Hovsta blev till',
       text: 'Ingen har ritat Hovsta i ett 3D-program. Byn är omkring 1,6 MB data, och webbläsaren bygger 3D-världen ur den. Här är verktygen och knepen bakom.',
       cards: [
-        { icon: 'Map', title: 'Öppna kartdata', text: 'Husens former är uppmätta av Lantmäteriet, och marken följer Lantmäteriets höjdmodell, med en höjd per meter. Vägar och stigar kommer från OpenStreetMap, och skog och åkrar från ESA:s satellitkarta.' },
+        { icon: 'Map', title: 'Öppna kartdata', text: 'Husens former är uppmätta av Lantmäteriet, och marken följer Lantmäteriets fria höjdmodell med en meters upplösning. Vägar och stigar kommer från OpenStreetMap, och skog och åkrar från ESA:s satellitkarta.' },
         { icon: 'Plane', title: 'Läst ur flygfotot', text: 'Ett skript hittar varje tak i Lantmäteriets flygfoto och tar dess färg. Bara färgen sparas, fotot följer aldrig med spelet. Samma foto ger poolerna i trädgårdarna och bilarna på parkeringarna.' },
         { icon: 'Ruler', title: 'Raka väggar', text: 'Husen i kartdata har kanter som trappsteg. En funktion rätar upp dem, så att väggarna möts i räta vinklar, och vrider garage och grannhus till samma vinkel. Hundratals hus har sedan fått väggar och tak efter foton från Street View.' },
         { icon: 'ScanEye', title: 'Jämför med verkligheten', text: 'Jag går runt i Hovsta med mobilen och ser spelet ritat ovanpå kamerabilden. Jag tar bilder eller filmar gatan, markerar "Fel här" och pratar in en kommentar. En karta visar vilka gator som är klara. Sedan går AI-agenter igenom bilderna och rättar världen.' },
