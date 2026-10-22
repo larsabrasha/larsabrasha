@@ -89,14 +89,14 @@ const HOVSTA: Shot[] = [
   { src: '/bilder/hovstaspelet/09-straffar-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Straff mot Hovsta IF:s målvakt på A-planen' },
   { src: '/bilder/hovstaspelet/10-hovsta-livs.webp', width: 1280, height: 800, frame: 'browser', caption: 'Hovsta Livs och anslagstavlan i centrum' },
   { src: '/bilder/hovstaspelet/11-studsmatta-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Volter på en studsmatta i en trädgård' },
-  { src: '/bilder/hovstaspelet/12-a-planen.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Lekplatsen bredvid A-planen' },
+  { src: '/bilder/hovstaspelet/12-a-planen.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Vinka vid lekplatsen bredvid A-planen' },
   { src: '/bilder/hovstaspelet/13-soluppgang.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Solen går upp en morgon i oktober' },
-  { src: '/bilder/hovstaspelet/14-tilldals.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Tilldals en förmiddag' },
+  { src: '/bilder/hovstaspelet/14-tilldals.webp', width: 2560, height: 1600, frame: 'browser', caption: 'En paus i gräset i Tilldals' },
   { src: '/bilder/hovstaspelet/15-regn-kvall.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Regn i Hovsta centrum en kväll' },
   { src: '/bilder/hovstaspelet/16-kullarna-kvall.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Kväll vid kullarna, med tända fönster' },
   { src: '/bilder/hovstaspelet/17-sno-centrum.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Snöar det i Hovsta, så snöar det i spelet' },
   { src: '/bilder/hovstaspelet/18-morgon-dimma.webp', width: 2560, height: 1600, frame: 'browser', caption: 'En grå morgon vid Hovsta-Grillen' },
-  { src: '/bilder/hovstaspelet/19-torget-dag.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Torget i Hovsta centrum mitt på dagen' },
+  { src: '/bilder/hovstaspelet/19-torget-dag.webp', width: 2560, height: 1600, frame: 'browser', caption: 'En selfie i Hovsta centrum mitt på dagen' },
 ]
 
 export const projects: Project[] = [
