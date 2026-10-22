@@ -153,3 +153,157 @@ html {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: none; }
 }
+
+/* Highlights: a row of tiles that scrolls sideways and snaps (Highlights in src/pages.tsx). The side padding lines
+ * the first tile up with the page's text, and the next tile peeks in at the edge. */
+.rail {
+  --rail-pad: max(1.25rem, calc((100% - 72rem) / 2 + 2rem));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rail-pad);
+  padding-block: 0.25rem 1.25rem;
+  scrollbar-width: thin;
+  border-radius: 0.5rem;
+}
+.rail:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.rail-list {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  padding-inline: var(--rail-pad);
+}
+@media (min-width: 640px) {
+  .rail {
+    --rail-pad: max(2rem, calc((100% - 72rem) / 2 + 2rem));
+  }
+}
+.rail-tile {
+  scroll-snap-align: start;
+  width: min(82vw, 40rem);
+  height: 28rem;
+}
+@media (min-width: 640px) {
+  .rail-tile {
+    height: 34rem;
+  }
+}
+@media (min-width: 1024px) {
+  .rail-tile {
+    height: 36rem;
+  }
+}
+/* Where the browser can draw scroll buttons itself, the row gets round arrows under it, and no scrollbar. */
+@supports selector(::scroll-button(*)) {
+  .rail {
+    scrollbar-width: none;
+    anchor-name: --rail;
+    margin-bottom: 4.5rem;
+  }
+  .rail::scroll-button(*) {
+    position: absolute;
+    position-anchor: --rail;
+    top: calc(anchor(bottom) + 0.75rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--soft);
+    color: var(--ink);
+    font: 600 1.25rem/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .rail::scroll-button(*):hover {
+    background: color-mix(in oklab, var(--soft) 80%, var(--ink));
+  }
+  .rail::scroll-button(*):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .rail::scroll-button(*):disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .rail::scroll-button(left) {
+    content: '‹' / 'Föregående';
+    right: calc(anchor(right) + max(1.25rem, (100vw - 72rem) / 2 + 2rem) + 3.5rem);
+  }
+  .rail::scroll-button(right) {
+    content: '›' / 'Nästa';
+    right: calc(anchor(right) + max(1.25rem, (100vw - 72rem) / 2 + 2rem));
+  }
+}
+
+/* The round + on a tile, and the close button in its popover. */
+.plus {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--canvas);
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.plus:hover {
+  transform: scale(1.08);
+}
+.plus:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* A tile's full text, opened with the + (a popover: Esc and a click outside close it, no JavaScript). */
+.sheet {
+  margin: auto;
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: min(85dvh, 44rem);
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.75rem;
+  /* Room at the top for the close button, so the text never scrolls under it. */
+  padding: 4rem 0 0;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+}
+/* Only the text scrolls, so the close button stays put and never covers it. */
+.sheet-body {
+  max-height: calc(min(85dvh, 44rem) - 4rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 2rem 2rem;
+}
+@media (min-width: 640px) {
+  .sheet-body {
+    padding: 0 2.5rem 2.5rem;
+  }
+}
+.sheet::backdrop {
+  background: rgb(10 9 8 / 0.55);
+  backdrop-filter: blur(8px);
+}
+.sheet-close {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  background: var(--soft);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .sheet {
+    box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgb(0 0 0 / 0.6);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet:popover-open {
+    animation: zoom 220ms ease-out;
+  }
+}

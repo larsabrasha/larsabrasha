@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { CSSProperties, ReactNode } from 'react'
 import { Calculator, Disc3, Thermometer, icons, type LucideProps } from 'lucide-react'
-import { extras, projects, type Card, type Extra, type Project, type Shot } from './projects.ts'
+import { extras, projects, type Card, type Chapter, type Extra, type Highlight, type Project, type Shot, type Stat } from './projects.ts'
 
 // Rendered to inline SVG at build time, so the icons cost no JavaScript.
 const ICONS: Record<Extra['icon'], (props: LucideProps) => ReactNode> = { weight: BathroomScale, calculator: Calculator, disc: Disc3, thermometer: Thermometer }
@@ -104,7 +104,7 @@ function darkSrc(shot: Shot) {
   return existsSync(join(process.cwd(), 'public', src)) ? src : undefined
 }
 
-function Picture({ shot, eager = false, className }: { shot: Shot; eager?: boolean; className: string }) {
+function Picture({ shot, eager = false, className, style }: { shot: Shot; eager?: boolean; className: string; style?: CSSProperties }) {
   const dark = darkSrc(shot)
   return (
     <picture>
@@ -118,6 +118,7 @@ function Picture({ shot, eager = false, className }: { shot: Shot; eager?: boole
         fetchPriority={eager ? 'high' : undefined}
         decoding="async"
         className={className}
+        style={style}
       />
     </picture>
   )
@@ -378,10 +379,129 @@ function Cards({ title, text, cards }: { title: string; text?: string; cards: Ca
   )
 }
 
+/** Apple-style "Get the highlights": large tiles in a row that scrolls sideways and snaps. No JavaScript: touch,
+ * trackpad, the scrollbar and the arrow keys (the row takes focus) move it, and browsers with CSS scroll buttons
+ * (::scroll-button) also get round arrows under it. */
+function Highlights({ items }: { items: Highlight[] }) {
+  return (
+    <section className="mt-20" aria-labelledby="hojdpunkter">
+      <h2 id="hojdpunkter" className="mx-auto max-w-6xl px-5 text-3xl font-bold tracking-tight sm:px-8 sm:text-4xl">
+        Höjdpunkter
+      </h2>
+      <div className="rail mt-8" tabIndex={0} role="region" aria-label="Höjdpunkter, bläddra åt sidan">
+        <ul className="rail-list">
+        {items.map(({ shot, text, focus }) => (
+          <li key={shot.src} className="rail-tile relative flex flex-col overflow-hidden rounded-[1.75rem] bg-soft">
+            <p className="relative z-10 p-7 pb-0 text-xl leading-snug font-semibold tracking-tight sm:p-9 sm:pb-0 sm:text-2xl">{text}</p>
+            {shot.frame === 'phone' ? (
+              // A phone peeks up from the bottom of the tile, like a product shot.
+              <div className="mt-7 flex-1 overflow-hidden">
+                <div className="mx-auto w-[62%] max-w-[17rem]">
+                  <div className="device rounded-[16.6%/8%] p-[3.7%]">
+                    <div className="overflow-hidden rounded-[14%/6.4%]">
+                      <Picture shot={shot} className="block h-auto w-full" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-7 min-h-0 flex-1">
+                <Picture shot={shot} className="block size-full object-cover" style={{ objectPosition: focus ?? 'center' }} />
+              </div>
+            )}
+          </li>
+        ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/** A row of big numbers, like the stats on Apple's product pages. */
+function Stats({ items }: { items: Stat[] }) {
+  return (
+    <section className="mx-auto mt-20 max-w-6xl px-5 sm:px-8" aria-label="Siffror">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-10 border-y border-line py-12 lg:grid-cols-4">
+        {items.map((s) => (
+          <div key={s.label} className="reveal flex flex-col">
+            <dt className="order-2 mt-2 text-base leading-snug text-muted">{s.label}</dt>
+            <dd className="order-1 text-5xl font-bold tracking-tight text-accent sm:text-6xl">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+/** A tile with an icon, a title and one short line. The round + opens the full text in a popover. */
+function Tile({ card, id }: { card: Card; id: string }) {
+  const Icon = icons[card.icon]
+  const icon = (
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-panel text-accent ring-1 ring-line">
+      <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+    </span>
+  )
+  return (
+    <li className="reveal relative flex flex-col rounded-[1.75rem] bg-soft p-7 pb-16 sm:p-8 sm:pb-16">
+      {icon}
+      <h3 className="mt-5 text-xl font-semibold tracking-tight">{card.title}</h3>
+      <p className="mt-2 leading-relaxed text-ink/85">{card.short ?? card.text}</p>
+      {card.short && (
+        <>
+          <button type="button" popoverTarget={id} className="plus absolute right-5 bottom-5" aria-label={`Mer om ${card.title}`}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <div id={id} popover="auto" className="sheet" aria-labelledby={`${id}-rubrik`}>
+            <button type="button" popoverTarget={id} popoverTargetAction="hide" className="plus sheet-close" aria-label="Stäng">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+            <div className="sheet-body">
+              {icon}
+              <p id={`${id}-rubrik`} className="mt-5 text-2xl font-bold tracking-tight">
+                {card.title}
+              </p>
+              <p className="mt-3 text-lg leading-relaxed">{card.text}</p>
+            </div>
+          </div>
+        </>
+      )}
+    </li>
+  )
+}
+
+/** One chapter of a product-style page: a big heading, one sentence, an optional large image and tiles. */
+function ChapterSection({ chapter, shotId }: { chapter: Chapter; shotId: string }) {
+  return (
+    <section id={chapter.id} className="mx-auto mt-28 max-w-6xl px-5 sm:px-8" aria-labelledby={`${chapter.id}-rubrik`}>
+      <h2 id={`${chapter.id}-rubrik`} className="text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">
+        {chapter.title}
+      </h2>
+      <p className="mt-4 max-w-2xl text-xl leading-relaxed text-muted">{chapter.intro}</p>
+      {chapter.shot && (
+        <div className="reveal mt-10">
+          <Zoomable shot={chapter.shot} id={shotId} caption={false} big />
+        </div>
+      )}
+      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {chapter.cards.map((c, n) => (
+          <Tile key={c.title} card={c} id={`${chapter.id}-${n}`} />
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export function ProjectPage({ p }: { p: Project }) {
   const i = projects.indexOf(p)
   const next = projects[(i + 1) % projects.length]!
-  const [cover, ...rest] = p.shots
+  const [cover, ...others] = p.shots
+  // Shots already shown in the highlights or a chapter are not shown again under Fler bilder.
+  const used = new Set([...(p.highlights ?? []).map((h) => h.shot.src), ...(p.chapters ?? []).flatMap((c) => (c.shot ? [c.shot.src] : []))])
+  const rest = others.filter((s) => !used.has(s.src))
   const wide = rest.filter((s) => s.frame === 'browser')
   const phones = rest.filter((s) => s.frame === 'phone')
   const nextCover = next.shots[0]
@@ -405,6 +525,8 @@ export function ProjectPage({ p }: { p: Project }) {
             </section>
           )}
 
+          {p.highlights && <Highlights items={p.highlights} />}
+
           <section className="mx-auto mt-16 max-w-6xl px-5 sm:px-8">
             <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
               {p.about.map((text) => (
@@ -413,8 +535,11 @@ export function ProjectPage({ p }: { p: Project }) {
             </div>
           </section>
 
-          <Cards title="Det roliga under huven" cards={p.cool} />
-          {p.tools && <Cards title={p.tools.title} text={p.tools.text} cards={p.tools.cards} />}
+          {p.stats && <Stats items={p.stats} />}
+          {p.chapters?.map((c, n) => (
+            <ChapterSection key={c.id} chapter={c} shotId={`kapitel-${n}`} />
+          ))}
+          {p.cool && <Cards title="Det roliga under huven" cards={p.cool} />}
 
           {p.trio && (
             <section className="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
