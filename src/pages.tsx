@@ -1,5 +1,5 @@
 // The site's pages, rendered to static HTML at build time (src/render.tsx). Nothing here runs in
-// the browser: the only interactivity is plain HTML (popover). The site ships no JavaScript.
+// the browser: the interactivity is plain HTML (popover), except a few lines for the highlights' arrows (RAIL_SCRIPT).
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { CSSProperties, ReactNode } from 'react'
@@ -28,6 +28,8 @@ function accentStyle(p: Project) {
     '--accent-dark': p.accentDark,
     '--soft-light': p.soft,
     '--soft-dark': p.softDark,
+    '--highlight-light': p.highlight ?? p.accent,
+    '--highlight-dark': p.highlightDark ?? p.accentDark,
   } as CSSProperties
 }
 
@@ -204,6 +206,17 @@ function Buttons({ p }: { p: Project }) {
   )
 }
 
+/** The project's name, or its logo when it has one. Hovstaspelet's is the game's own: Hovsta white, spelet yellow, a dark green edge. */
+function Name({ p }: { p: Project }) {
+  if (p.logo !== 'hovstaspelet') return p.name
+  return (
+    <span className="hovsta-logo" role="img" aria-label={p.name}>
+      <span>Hovsta</span>
+      <span>spelet</span>
+    </span>
+  )
+}
+
 /** One project on the start page: a card with text on one side and the screenshot on the other. */
 function Showcase({ p, index }: { p: Project; index: number }) {
   const cover = p.shots[0]
@@ -215,7 +228,9 @@ function Showcase({ p, index }: { p: Project; index: number }) {
     <section id={p.id} style={accentStyle(p)} className="reveal mx-auto max-w-6xl px-5 sm:px-8">
       <div className="card-shadow grid items-center gap-10 rounded-[2rem] bg-soft p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
         <div className={`lg:col-span-5 ${flip ? 'lg:order-2' : ''}`}>
-          <h2 className="text-base font-semibold text-accent">{p.name}</h2>
+          <h2 className="text-base font-semibold text-accent">
+            <Name p={p} />
+          </h2>
           <p className="mt-2 text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl">{p.headline}</p>
           <p className="mt-5 text-lg leading-relaxed text-muted">{p.line}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -379,9 +394,26 @@ function Cards({ title, text, cards }: { title: string; text?: string; cards: Ca
   )
 }
 
-/** Apple-style "Get the highlights": large tiles in a row that scrolls sideways and snaps. No JavaScript: touch,
- * trackpad, the scrollbar and the arrow keys (the row takes focus) move it, and browsers with CSS scroll buttons
- * (::scroll-button) also get round arrows under it. */
+// The site's only script: the arrows under the highlights. Touch screens swipe the row as it is.
+const RAIL_SCRIPT = `(() => {
+  const nav = document.currentScript.previousElementSibling
+  const rail = nav.previousElementSibling
+  const [prev, next] = nav.querySelectorAll('button')
+  const update = () => {
+    prev.disabled = rail.scrollLeft < 4
+    next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4
+  }
+  nav.addEventListener('click', (e) => {
+    const step = e.target.closest('button')?.dataset.step
+    const [a, b] = rail.querySelectorAll('li')
+    if (step) rail.scrollBy({ left: step * (b.offsetLeft - a.offsetLeft), behavior: 'smooth' })
+  })
+  rail.addEventListener('scroll', update, { passive: true })
+  update()
+})()`
+
+/** Apple-style "Get the highlights": large tiles in a row that scrolls sideways and snaps. Touch, the trackpad and
+ * the arrow keys (the row takes focus) move it, and so do the round arrows under it (RAIL_SCRIPT). */
 function Highlights({ items }: { items: Highlight[] }) {
   return (
     <section className="mt-20" aria-labelledby="hojdpunkter">
@@ -413,6 +445,15 @@ function Highlights({ items }: { items: Highlight[] }) {
         ))}
         </ul>
       </div>
+      <div className="rail-nav mx-auto max-w-6xl px-5 sm:px-8">
+        <button type="button" data-step="-1" aria-label="Föregående">
+          ‹
+        </button>
+        <button type="button" data-step="1" aria-label="Nästa">
+          ›
+        </button>
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: RAIL_SCRIPT }} />
     </section>
   )
 }
@@ -425,7 +466,7 @@ function Stats({ items }: { items: Stat[] }) {
         {items.map((s) => (
           <div key={s.label} className="reveal flex flex-col">
             <dt className="order-2 mt-2 text-base leading-snug text-muted">{s.label}</dt>
-            <dd className="order-1 text-5xl font-bold tracking-tight text-accent sm:text-6xl">{s.value}</dd>
+            <dd className="order-1 text-5xl font-bold tracking-tight text-highlight sm:text-6xl">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -433,47 +474,47 @@ function Stats({ items }: { items: Stat[] }) {
   )
 }
 
-/** A tile with an icon, a title and one short line. The round + opens the full text in a popover. */
-function Tile({ card, id }: { card: Card; id: string }) {
+/** A tile with an icon, a title and one short line. A tap on it (or on Läs mer) opens it in place and the full text
+ * slides out under the short line, after a thin rule: plain <details>, no JavaScript. */
+function Tile({ card }: { card: Card }) {
   const Icon = icons[card.icon]
-  const icon = (
-    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-panel text-accent ring-1 ring-line">
-      <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
-    </span>
-  )
-  return (
-    <li className="reveal relative flex flex-col rounded-[1.75rem] bg-soft p-7 pb-16 sm:p-8 sm:pb-16">
-      {icon}
+  const head = (
+    <>
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-panel text-accent ring-1 ring-line">
+        <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+      </span>
       <h3 className="mt-5 text-xl font-semibold tracking-tight">{card.title}</h3>
-      <p className="mt-2 leading-relaxed text-ink/85">{card.short ?? card.text}</p>
-      {card.short && (
-        <>
-          <button type="button" popoverTarget={id} className="plus absolute right-5 bottom-5" aria-label={`Mer om ${card.title}`}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
+    </>
+  )
+  if (!card.short)
+    return (
+      <li className="reveal flex flex-col rounded-[1.75rem] bg-soft p-7 sm:min-h-62 sm:p-8">
+        {head}
+        <p className="mt-2 leading-relaxed text-ink/85">{card.text}</p>
+      </li>
+    )
+  return (
+    <li className="reveal">
+      <details className="tile relative rounded-[1.75rem] bg-soft sm:min-h-62">
+        <summary className="flex cursor-pointer list-none flex-col rounded-[1.75rem] p-7 pb-5 sm:p-8 sm:pb-5">
+          {head}
+          <span className="mt-2 block leading-relaxed text-ink/85">{card.short}</span>
+          <span className="tile-more mt-4 inline-flex items-center gap-1 self-start font-medium text-accent">
+            <span className="tile-more-closed">Läs mer</span>
+            <span className="tile-more-open">Visa mindre</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
             </svg>
-          </button>
-          <div id={id} popover="auto" className="sheet" aria-labelledby={`${id}-rubrik`}>
-            <button type="button" popoverTarget={id} popoverTargetAction="hide" className="plus sheet-close" aria-label="Stäng">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
-            <div className="sheet-body">
-              {icon}
-              <p id={`${id}-rubrik`} className="mt-5 text-2xl font-bold tracking-tight">
-                {card.title}
-              </p>
-              <p className="mt-3 text-lg leading-relaxed">{card.text}</p>
-            </div>
-          </div>
-        </>
-      )}
+          </span>
+        </summary>
+        <div className="px-7 pb-7 sm:px-8 sm:pb-8">
+          <p className="border-t border-ink/12 pt-5 leading-relaxed text-ink/85">{card.text}</p>
+        </div>
+      </details>
     </li>
   )
 }
 
-/** One chapter of a product-style page: a big heading, one sentence, an optional large image and tiles. */
 function ChapterSection({ chapter, shotId }: { chapter: Chapter; shotId: string }) {
   return (
     <section id={chapter.id} className="mx-auto mt-28 max-w-6xl px-5 sm:px-8" aria-labelledby={`${chapter.id}-rubrik`}>
@@ -486,9 +527,9 @@ function ChapterSection({ chapter, shotId }: { chapter: Chapter; shotId: string 
           <Zoomable shot={chapter.shot} id={shotId} caption={false} big />
         </div>
       )}
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {chapter.cards.map((c, n) => (
-          <Tile key={c.title} card={c} id={`${chapter.id}-${n}`} />
+      <ul className="mt-10 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {chapter.cards.map((c) => (
+          <Tile key={c.title} card={c} />
         ))}
       </ul>
     </section>
@@ -511,7 +552,9 @@ export function ProjectPage({ p }: { p: Project }) {
         <Header back />
         <main>
           <section className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-16">
-            <p className="hero-in text-lg font-semibold text-accent">{p.name}</p>
+            <p className="hero-in text-lg font-semibold text-accent">
+              <Name p={p} />
+            </p>
             <h1 className="hero-in mt-2 max-w-4xl text-5xl leading-[1.04] font-bold tracking-tight sm:text-7xl">{p.headline}</h1>
             <p className="hero-in mt-5 max-w-2xl text-xl leading-relaxed text-muted">{p.line}</p>
             <div className="hero-in mt-8">
@@ -525,8 +568,6 @@ export function ProjectPage({ p }: { p: Project }) {
             </section>
           )}
 
-          {p.highlights && <Highlights items={p.highlights} />}
-
           <section className="mx-auto mt-16 max-w-6xl px-5 sm:px-8">
             <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
               {p.about.map((text) => (
@@ -534,6 +575,8 @@ export function ProjectPage({ p }: { p: Project }) {
               ))}
             </div>
           </section>
+
+          {p.highlights && <Highlights items={p.highlights} />}
 
           {p.stats && <Stats items={p.stats} />}
           {p.chapters?.map((c, n) => (

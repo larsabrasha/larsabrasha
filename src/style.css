@@ -12,6 +12,7 @@
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
   --color-accent-soft: color-mix(in oklab, var(--accent) 22%, var(--panel));
   --color-soft: var(--soft);
   --color-on-accent: var(--on-accent);
@@ -31,6 +32,7 @@
   --accent: #2a2724;
   --accent-light: #2a2724;
   --button: var(--accent);
+  --highlight: var(--accent);
   --soft: #e8e5df;
   --on-accent: #ffffff;
   color-scheme: light dark;
@@ -40,6 +42,7 @@
 [style*='--accent-light'] {
   --accent: var(--accent-light);
   --soft: var(--soft-light);
+  --highlight: var(--highlight-light);
   --button: var(--accent-light);
 }
 
@@ -53,11 +56,13 @@
     --line: #38342f;
     --on-accent: #171614;
     --accent: #eeebe5;
+    --highlight: var(--accent);
     --soft: #22201d;
   }
   [style*='--accent-dark'] {
     --accent: var(--accent-dark);
     --soft: var(--soft-dark);
+    --highlight: var(--highlight-dark);
     /* Buttons keep white text in the dark, on a deeper shade of the project's colour (contrast at least 4.5:1). */
     --button: color-mix(in oklab, var(--accent-light) 85%, black);
   }
@@ -162,9 +167,44 @@ html {
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--rail-pad);
+  scroll-behavior: smooth;
   padding-block: 0.25rem 1.25rem;
-  scrollbar-width: thin;
+  /* No scrollbar, as on apple.com: the next tile peeks in, and the arrows under the row move it. */
+  scrollbar-width: none;
   border-radius: 0.5rem;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+/* The arrows under the row; a few lines of script move it one tile, smoothly (RAIL_SCRIPT in src/pages.tsx). */
+.rail-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.rail-nav button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--soft);
+  color: var(--ink);
+  font: 600 1.25rem/1 var(--font-sans);
+  cursor: pointer;
+}
+.rail-nav button:hover {
+  background: color-mix(in oklab, var(--soft) 80%, var(--ink));
+}
+.rail-nav button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rail-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .rail:focus-visible {
   outline: 2px solid var(--accent);
@@ -196,114 +236,77 @@ html {
     height: 36rem;
   }
 }
-/* Where the browser can draw scroll buttons itself, the row gets round arrows under it, and no scrollbar. */
-@supports selector(::scroll-button(*)) {
-  .rail {
-    scrollbar-width: none;
-    anchor-name: --rail;
-    margin-bottom: 4.5rem;
-  }
-  .rail::scroll-button(*) {
-    position: absolute;
-    position-anchor: --rail;
-    top: calc(anchor(bottom) + 0.75rem);
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 0;
-    border-radius: 9999px;
-    background: var(--soft);
-    color: var(--ink);
-    font: 600 1.25rem/1 var(--font-sans);
-    cursor: pointer;
-  }
-  .rail::scroll-button(*):hover {
-    background: color-mix(in oklab, var(--soft) 80%, var(--ink));
-  }
-  .rail::scroll-button(*):focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .rail::scroll-button(*):disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-  .rail::scroll-button(left) {
-    content: '‹' / 'Föregående';
-    right: calc(anchor(right) + max(1.25rem, (100vw - 72rem) / 2 + 2rem) + 3.5rem);
-  }
-  .rail::scroll-button(right) {
-    content: '›' / 'Nästa';
-    right: calc(anchor(right) + max(1.25rem, (100vw - 72rem) / 2 + 2rem));
-  }
+/* A tile opens in place (Tile in src/pages.tsx, plain <details>): the full text slides out under the short line,
+ * Läs mer becomes Visa mindre and its chevron turns. Browsers that cannot animate <details> yet open it at once. */
+.tile summary::-webkit-details-marker {
+  display: none;
 }
-
-/* The round + on a tile, and the close button in its popover. */
-.plus {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 9999px;
-  background: var(--ink);
-  color: var(--canvas);
-  cursor: pointer;
-  transition: transform 150ms ease, opacity 150ms ease;
+.tile summary:focus-visible {
+  outline: none;
 }
-.plus:hover {
-  transform: scale(1.08);
-}
-.plus:focus-visible {
+.tile:has(summary:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-
-/* A tile's full text, opened with the + (a popover: Esc and a click outside close it, no JavaScript). */
-.sheet {
-  margin: auto;
-  width: min(36rem, calc(100vw - 2rem));
-  max-height: min(85dvh, 44rem);
-  overflow: hidden;
-  border: 0;
-  border-radius: 1.75rem;
-  /* Room at the top for the close button, so the text never scrolls under it. */
-  padding: 4rem 0 0;
-  background: var(--panel);
-  color: var(--ink);
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+.tile-more svg {
+  transition: transform 250ms ease;
 }
-/* Only the text scrolls, so the close button stays put and never covers it. */
-.sheet-body {
-  max-height: calc(min(85dvh, 44rem) - 4rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0 2rem 2rem;
+.tile summary:hover .tile-more span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-@media (min-width: 640px) {
-  .sheet-body {
-    padding: 0 2.5rem 2.5rem;
-  }
+.tile[open] .tile-more svg {
+  transform: rotate(180deg);
 }
-.sheet::backdrop {
-  background: rgb(10 9 8 / 0.55);
-  backdrop-filter: blur(8px);
+.tile-more-open,
+.tile[open] .tile-more-closed {
+  display: none;
 }
-.sheet-close {
-  position: absolute;
-  z-index: 1;
-  top: 1rem;
-  right: 1rem;
-  background: var(--soft);
-  color: var(--ink);
-}
-@media (prefers-color-scheme: dark) {
-  .sheet {
-    box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgb(0 0 0 / 0.6);
-  }
+.tile[open] .tile-more-open {
+  display: inline;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sheet:popover-open {
-    animation: zoom 220ms ease-out;
+  .tile {
+    interpolate-size: allow-keywords;
   }
+  .tile::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size 300ms ease,
+      opacity 300ms ease,
+      content-visibility 300ms allow-discrete;
+  }
+  .tile[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* Hovstaspelet's logo, as in the game: Fredoka, a thick dark green edge, slightly tilted. */
+@font-face {
+  font-family: Fredoka;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/fredoka-700.woff2') format('woff2');
+}
+.hovsta-logo {
+  display: inline-block;
+  padding: 0.15em 0.1em 0.2em;
+  font: 700 2.25rem/1 Fredoka, system-ui, sans-serif;
+  /* Apart a little: the thick edge would otherwise make the letters overlap. */
+  letter-spacing: 0.05em;
+  transform: rotate(-3deg);
+  -webkit-text-stroke: 0.14em #24543a;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.09em 0 #24543a,
+    0 0.16em 0.12em rgb(20 40 30 / 0.35);
+}
+.hovsta-logo > :first-child {
+  color: #ffffff;
+}
+.hovsta-logo > :last-child {
+  color: #ffd54a;
 }

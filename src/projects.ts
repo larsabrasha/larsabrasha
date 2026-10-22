@@ -45,6 +45,8 @@ export interface Chapter {
 export interface Project {
   id: string
   name: string
+  /** Optional: the project's own logo, shown instead of the plain name. */
+  logo?: 'hovstaspelet'
   /** The start page: a short headline and one line under it. */
   headline: string
   line: string
@@ -66,6 +68,9 @@ export interface Project {
   accentDark: string
   soft: string
   softDark: string
+  /** Optional second colour for the big numbers; the accent when left out. */
+  highlight?: string
+  highlightDark?: string
   shots: Shot[]
   /** Optional: three phones side by side, e.g. two players and a spectator. */
   trio?: { title: string; text: string; shots: Shot[] }
@@ -80,32 +85,48 @@ const HOVSTA: Shot[] = [
   { src: '/bilder/hovstaspelet/05-vi-i-hovsta-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Grannarnas grupp i spelets telefon' },
   { src: '/bilder/hovstaspelet/06-kartan.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Kartan i spelmenyn' },
   { src: '/bilder/hovstaspelet/07-torget-kvall.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Torget en kväll i oktober, taget i fotoläget' },
+  { src: '/bilder/hovstaspelet/08-natten.webp', width: 1080, height: 900, frame: 'browser', caption: 'Natten över kullarna, när någon flyger förbi' },
+  { src: '/bilder/hovstaspelet/09-straffar-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Straff mot Hovsta IF:s målvakt på A-planen' },
+  { src: '/bilder/hovstaspelet/10-hovsta-livs.webp', width: 1280, height: 800, frame: 'browser', caption: 'Hovsta Livs och anslagstavlan i centrum' },
+  { src: '/bilder/hovstaspelet/11-studsmatta-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Volter på en studsmatta i en trädgård' },
+  { src: '/bilder/hovstaspelet/12-a-planen.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Lekplatsen bredvid A-planen' },
+  { src: '/bilder/hovstaspelet/13-soluppgang.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Solen går upp en morgon i oktober' },
+  { src: '/bilder/hovstaspelet/14-tilldals.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Tilldals en förmiddag' },
+  { src: '/bilder/hovstaspelet/15-regn-kvall.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Regn i Hovsta centrum en kväll' },
+  { src: '/bilder/hovstaspelet/16-kullarna-kvall.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Kväll vid kullarna, med tända fönster' },
+  { src: '/bilder/hovstaspelet/17-sno-centrum.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Snöar det i Hovsta, så snöar det i spelet' },
+  { src: '/bilder/hovstaspelet/18-morgon-dimma.webp', width: 2560, height: 1600, frame: 'browser', caption: 'En grå morgon vid Hovsta-Grillen' },
+  { src: '/bilder/hovstaspelet/19-torget-dag.webp', width: 2560, height: 1600, frame: 'browser', caption: 'Torget i Hovsta centrum mitt på dagen' },
 ]
 
 export const projects: Project[] = [
   {
     id: 'hovstaspelet',
     name: 'Hovstaspelet',
+    logo: 'hovstaspelet',
     headline: 'Någon flög över kullarna i natt.',
     line: 'Ett gratis äventyr i 3D om Hovsta, i webbläsaren.',
     summary:
       'Ett spel om Hovsta, en by utanför Örebro, byggt av riktiga kartdata. Bussarna går efter tidtabellen, vädret kommer från Yr och solen går ner när den gör det på riktigt. Spelet släpps den 23 oktober 2026.',
     about: [
-      'Hovstaspelet är gjort för dem som bor i Hovsta, både barn och vuxna. Det ska gå att spela för en sexåring, och de vuxna ska känna igen sig. Man går, springer, cyklar och åker buss i en by som liknar den riktiga, med skolan, kyrkan, affären och pizzerian.',
-      'Spelet börjar med att någon flyger över kullarna en natt. På morgonen dyker ett suddigt foto upp i grannarnas grupp, och ingen vet vem det var. I läget Äventyr tar man reda på det tillsammans med kompisen Holger. Man frågar folk i byn och letar ledtrådar. I läget Lek fritt är hela byn öppen från början.',
-      'Det första som byggdes var en karta i 3D den 14 oktober. Nio dagar och nästan tusen commits senare släpps spelet. Det är gratis, behöver inget konto och fungerar i mobilen och på datorn. Ingen som spelar kan spåras.',
+      'Någon flög över kullarna i natt, och ingen vet vem. Så börjar Hovstaspelet, ett gratis spel där man går runt i Hovsta som det ser ut på riktigt. Det släpps fredag 23 oktober 2026, precis när höstlovet börjar.',
+      'Man känner igen sig överallt: sin gata, sitt hus, busskuren och Hovsta Livs. Femman går efter den riktiga tidtabellen, och den som spelar fritt har samma väder som utanför fönstret. I spelets mobil finns parodier på Facebookgrupperna Vi i Hovsta och Miljöboden Hovsta, med inlägg som de flesta Hovstabor känner igen. Vid parkeringen i centrum står en skylt för easymoneyPARK, som tar betalt även när man står still. Och en robotgräsklippare har rymt och klipper Tilldals.',
+      'Den som vill kan lösa gåtan tillsammans med kompisen Holger. Äventyret är en hel berättelse, från morgon till kväll i spelet. Man letar ledtrådar i byn, från biblioteket till A-planen, och slår straffar mot Hovsta IF:s målvakt på vägen. Spelet sparar av sig självt, så man kan spela en stund i taget och fortsätta en annan dag. Den som hellre vill kan bara gå runt och titta.',
+      'Spelet passar alla åldrar, och det finns inget våld och inget grovt språk. Det är gratis, utan reklam och utan inloggning, och ingen som spelar kan spåras. Man spelar direkt i webbläsaren, på mobilen eller datorn. Hovstaspelet är gjort av några Hovstabor, utan vinstintresse. Det första som byggdes var en karta i 3D, den 14 oktober.',
     ],
     highlights: [
-      { shot: HOVSTA[2]!, text: 'Buss 5 går efter den riktiga tidtabellen.', focus: '62% 50%' },
-      { shot: HOVSTA[3]!, text: 'Folket i byn är ute när klockan säger det.' },
-      { shot: HOVSTA[6]!, text: 'Skymningen kommer när den gör det i Hovsta.' },
-      { shot: HOVSTA[4]!, text: 'Grannarnas grupp finns i telefonen i fickan.' },
-      { shot: HOVSTA[5]!, text: 'Hela byn på en karta, gata för gata.' },
+      { shot: HOVSTA[7]!, text: 'Någon flög över kullarna i natt. Lös gåtan i ett äventyr från morgon till kväll, i din egen takt.', focus: '55% 40%' },
+      { shot: HOVSTA[1]!, text: 'Hitta din egen gata och ditt eget hus.' },
+      { shot: HOVSTA[9]!, text: 'Hitta QR-koder i riktiga Hovsta. Varje kod ger en överraskning i spelet.' },
+      { shot: HOVSTA[8]!, text: 'Slå straffar mot Hovsta IF:s målvakt.' },
+      { shot: HOVSTA[4]!, text: 'Vi i Hovsta och Miljöboden, som grupperna på Facebook. Fast på skoj.' },
+      { shot: HOVSTA[10]!, text: 'Gör volter på studsmattorna i trädgårdarna.' },
+      { shot: HOVSTA[2]!, text: 'Femman går efter tidtabellen. Spelar man fritt är vädret samma som ute.', focus: '62% 50%' },
     ],
     stats: [
-      { value: '988', label: 'commits sedan den 14 oktober' },
+      { value: '1 018', label: 'commits sedan den 14 oktober' },
       { value: '60', label: 'bilder per sekund i mobilen' },
-      { value: '1,6 MB', label: 'data för hela byn' },
+      { value: '2 MB', label: 'innan man kan börja spela' },
       { value: '0', label: 'cookies för den som spelar' },
     ],
     chapters: [
@@ -116,10 +137,10 @@ export const projects: Project[] = [
         cards: [
           { icon: 'Bus', title: 'Bussen går på riktigt', short: 'Linje 5 kör efter den riktiga tidtabellen.', text: 'Linje 5 och regionbussarna kör sina riktiga vägar och stannar vid riktiga hållplatser. Tidtabellen är Länstrafikens, från Trafiklabs öppna data. Man kan kliva på och åka med. Var bussen är räknas fram ur klockan, så två spelare ser samma buss på samma ställe.' },
           { icon: 'TrainFront', title: 'Tåg, bommar och en EPA', short: 'Omkring hundra tåg en vardag, och bommar som fälls.', text: 'Omkring hundra tåg en vardag passerar plankorsningen vid Hovsta station, efter tidtabellerna från Trafiklab. Bommarna fälls efter Trafikverkets regler, och bilarna köar. På väg 50 kör ibland en EPA-traktor med en kö bakom sig.' },
-          { icon: 'CloudSun', title: 'Samma sol och väder som ute', short: 'Solen och vädret är desamma som i Hovsta just nu.', text: 'Solen står där den står över Hovsta just nu, och när det skymmer tänds fönster och gatlampor. Vädret är Yr:s prognos. Når spelet inte Yr tar det den senaste prognosen, och annars ett påhittat väder som passar Örebro den tiden på året.' },
+          { icon: 'CloudSun', title: 'Samma sol och väder som ute', short: 'Spelar man fritt är solen och vädret desamma som i Hovsta just nu.', text: 'I Lek fritt står solen där den står över Hovsta just nu, och när det skymmer tänds fönster och gatlampor. Vädret är Yr:s prognos. I äventyret bestämmer berättelsen tid och väder. Når spelet inte Yr tar det den senaste prognosen, och annars ett påhittat väder som passar Örebro den tiden på året.' },
           { icon: 'Flag', title: 'Flaggan blåser som ute', short: 'Vimpeln rör sig efter vinden från Yr.', text: 'Vimpeln på flaggstången i Hovsta centrum rör sig efter vinden från Yr. Den hänger slak när det är stilla och står rakt ut när det blåser. På flaggdagar hissas flaggan i stället, men bara från morgonen till solnedgången.' },
           { icon: 'Users', title: 'Grannarna skriver om dig', short: 'Grannarnas grupp får nya inlägg efter veckodag och årstid.', text: 'I gruppen Vi i Hovsta kommer inlägg och kommentarer efter hand, efter veckodag och årstid. Kyrkan bjuder in till öppen förskola på måndagar, och på höstlovet pratar grannarna om QR-koderna. Slår man ett rekord eller åker buss skriver grannarna om det, och äventyret har sina egna inlägg. De vanliga inläggen är desamma för alla som spelar.' },
-          { icon: 'Store', title: 'Affärer med riktiga tider', short: 'Livs, Grillen och biblioteket har sina riktiga tider.', text: 'Man kan gå in i Hovsta Livs och Hovsta-Grillen när de har öppet på riktigt. På Grillen bakas en pizza, och på Livs hämtar man veckans paket eller bär paket till grannarna. Bibliotekets skylt visar de riktiga öppettiderna, som servern hämtar från samma tjänst som Örebros bibliotek använder. Går det inte visar skylten de senaste tiderna, och annars de vanliga på tisdagar.' },
+          { icon: 'LibraryBig', title: 'Biblioteket har riktiga tider', short: 'Skylten vid biblioteket visar de riktiga öppettiderna.', text: 'Skylten vid Hovsta bibliotek visar de riktiga öppettiderna, som servern hämtar från samma tjänst som Örebros bibliotek använder. Går det inte visar skylten de senaste tiderna, och annars de vanliga på tisdagar.' },
         ],
       },
       {
@@ -127,27 +148,29 @@ export const projects: Project[] = [
         title: 'Att spela',
         intro: 'Lös gåtan med Holger i Äventyr, eller gå vart du vill i Lek fritt.',
         cards: [
-          { icon: 'Smartphone', title: 'En telefon i fickan', short: 'Figuren har en egen telefon med grupper, meddelanden och mer.', text: 'Figuren har en egen telefon. Där finns grannarnas grupp Vi i Hovsta, meddelanden, en app som visar var katten Sigge är och ett busskort som får en stämpel för varje hållplats man kliver av vid.' },
-          { icon: 'QrCode', title: 'QR-koder i den riktiga byn', short: 'En ny kod i byn varje dag i åtta dagar ger ett plagg i spelet.', text: 'Från släppet kommer en ny QR-kod upp i Hovsta varje dag i åtta dagar. Den som skannar koden får ett plagg i spelet, till exempel en rävmössa eller en sydväst.' },
+          { icon: 'Smartphone', title: 'En telefon i fickan', short: 'Figuren har en egen telefon med grupper, meddelanden och appar.', text: 'Figuren har en egen telefon. Där finns grannarnas grupper Vi i Hovsta och Miljöboden Hovsta, meddelanden från Holger och en app som visar var katten Sigge är.' },
+          { icon: 'QrCode', title: 'QR-koder i den riktiga byn', short: 'En ny kod i byn varje dag i åtta dagar.', text: 'Från släppet kommer en ny QR-kod upp i Hovsta varje dag i åtta dagar. Den som skannar koden får en överraskning i spelet.' },
           { icon: 'Search', title: 'Fyrtio borttappade saker', short: 'Fyrtio saker är utplacerade för hand runt byn.', text: 'Fotbollar på tak, vantar och nycklar är utplacerade för hand runt byn. Varje sak kräver ett litet trick, till exempel att hoppa rätt, ta bussen dit eller vänta tills det blir mörkt.' },
-          { icon: 'Bitcoin', title: 'Byns egen valuta', short: 'Plocka kottar och köp godis för dem i affären.', text: 'I Hovsta betalar man med KottCoin, alltså kottar. Man plockar dem vid skogsstigarna och köper godis för dem i affären. Kursen rasar när Sigge sover hela förmiddagen, men kursen tar aldrig några kottar från en.' },
-          { icon: 'Sparkles', title: 'Små saker att upptäcka', short: 'Ett piano att spela på, en rymd gräsklippare och mycket mer.', text: 'En robotgräsklippare har rymt och klipper Tilldals. Vid återvinningscentralen står ett gammalt piano som går att spela på, och skyltarna i Hässlebyskogen har riktiga fakta om naturreservatet. Folket i byn är där klockan säger, precis som bussarna. Bilderna från fotoläget sparas med plats, som riktiga foton, och berättarrösten är inspelad på riktigt, aldrig en datorröst.' },
+          { icon: 'Bitcoin', title: 'Byns egen valuta', short: 'Plocka kottar och hyr en cykel för dem.', text: 'I Hovsta betalar man med KottCoin, alltså kottar. Man plockar dem vid skogsstigarna och hyr en cykel för dem i mobilen. Kursen rasar när Sigge sover hela förmiddagen, men kursen tar aldrig några kottar från en.' },
+          { icon: 'Sparkles', title: 'Små saker att upptäcka', short: 'En rymd gräsklippare, skyltar i skogen och mycket mer.', text: 'En robotgräsklippare har rymt och klipper Tilldals. Skyltarna i Hässlebyskogen har riktiga fakta om naturreservatet. Folket i byn är där klockan säger, precis som bussarna. Bilderna från fotoläget sparas med plats, som riktiga foton, och berättarrösten är inspelad på riktigt, aldrig en datorröst.' },
           { icon: 'Gamepad2', title: 'Finger, mus eller handkontroll', short: 'Spela med pekskärm, mus, tangentbord eller handkontroll.', text: 'Spelet fungerar med pekskärm, mus, tangentbord och handkontroll. Utan mus flyttar man en ram mellan knapparna, som i Zelda, och spelet visar knapparna för just det man spelar med.' },
         ],
       },
       {
-        id: 'hur-hovsta-blev-till',
-        title: 'Hur Hovsta blev till',
-        intro: 'Ingen har ritat Hovsta i ett 3D-program: webbläsaren bygger byn ur omkring 1,6 MB data.',
+        id: 'hur-hovstaspelet-blev-till',
+        title: 'Hur Hovstaspelet blev till',
+        intro: 'Spelet är byggt tillsammans med Claude. Ingen har ritat Hovsta i ett 3D-program: webbläsaren bygger byn ur omkring 1,6 MB data.',
         shot: HOVSTA[1]!,
         cards: [
+          { icon: 'MessagesSquare', title: 'Byggt tillsammans med Claude', short: 'Claude är medförfattare till de flesta ändringarna i koden.', text: 'Hovstaspelet är byggt tillsammans med Claude, en AI från Anthropic. Vi som bor i byn har stått för idéerna, designen och kunskapen om Hovsta, och Claude har skrivit koden tillsammans med oss. Claude är medförfattare till 835 av spelets 1 018 commits.' },
           { icon: 'Map', title: 'Öppna kartdata', short: 'Hus, mark och vägar kommer från öppna kartdata.', text: 'Husens former är uppmätta av Lantmäteriet, och marken följer Lantmäteriets fria höjdmodell med en meters upplösning. Vägar och stigar kommer från OpenStreetMap, och skog och åkrar från ESA:s satellitkarta.' },
           { icon: 'Plane', title: 'Läst ur flygfotot', short: 'Takens färger kommer från Lantmäteriets flygfoto.', text: 'Ett skript hittar varje tak i Lantmäteriets flygfoto och tar dess färg. Bara färgen sparas, fotot följer aldrig med spelet. Samma foto ger poolerna i trädgårdarna och bilarna på parkeringarna.' },
           { icon: 'Ruler', title: 'Raka väggar', short: 'Kanter som trappsteg blir raka väggar.', text: 'Husen i kartdata har kanter som trappsteg. En funktion rätar upp dem, så att väggarna möts i räta vinklar, och vrider garage och grannhus till samma vinkel.' },
-          { icon: 'ScanEye', title: 'Jämför med verkligheten', short: 'Spelet ritas ovanpå mobilens kamera ute i byn.', text: 'Ute i Hovsta ritas spelet ovanpå mobilens kamerabild. Den som går runt kan ta bilder eller filma gatan, markera "Fel här" och prata in en kommentar. En karta visar vilka gator som är klara. Sedan går AI-agenter igenom bilderna och rättar världen.' },
+          { icon: 'ScanEye', title: 'Jämför med verkligheten', short: 'Ett eget läge för oss som bygger spelet, ute i byn.', text: 'För oss som bygger spelet finns ett eget läge. Det syns bara när man är inloggad som admin. Ute i Hovsta ritas spelet ovanpå mobilens kamerabild, så att det syns var spelet skiljer sig från verkligheten. Med en knapp tar man en bild eller markerar "Fel här" och pratar in en kommentar. En karta visar vilka gator som är klara. Sedan går AI-agenter igenom bilderna och rättar världen.' },
           { icon: 'Images', title: 'Spelet fotograferar sig självt', short: 'Ett skript tar bilder av spelet i omkring 150 lägen.', text: 'Ett skript startar spelet i en osynlig Chrome och tar bilder i omkring 150 lägen, som bussen, kartan och vädret. En annan kontroll går igenom varje hus och letar hål, vända väggar och flimrande ytor.' },
           { icon: 'Bot', title: 'Äventyret spelar sig självt', short: 'Tester spelar hela äventyret innan varje ny version.', text: 'Ett test spelar hela äventyret utan webbläsare på några sekunder: det går, hoppar, klättrar och pratar. Ett annat spelar varje kapitel i Chrome samtidigt, på ungefär en minut. Båda körs innan en ny version släpps.' },
           { icon: 'Gauge', title: '60 bilder per sekund i mobilen', short: 'Det tunga räknas ut i förväg, så att mobilen hinner med.', text: 'Det som står still slås ihop till få 3D-objekt, och träden ritas många på en gång. Det tunga räknas ut redan när spelet byggs, så mobilen slipper. Hinner enheten ändå inte med, sänker spelet upplösningen och skuggorna.' },
+          { icon: 'Download', title: 'Igång på några sekunder', short: 'Omkring 2 MB räcker. Liknande indiespel i App Store är mycket större.', text: 'Spelet hämtar omkring 2 MB innan knappen Spela! kommer fram, ungefär lika mycket som förstasidan på en nyhetssajt. Allt som hämtas första gången är omkring 6 MB. Indiespel i App Store där man utforskar en liten 3D-värld är ofta 300–450 MB. Nästa gång finns spelet redan sparat i webbläsaren, så nästan inget behöver hämtas igen. Det finns ingen app att ladda ner.' },
           { icon: 'WifiOff', title: 'Spela utan nät', short: 'Hämta hela spelet i menyn och spela utan nät.', text: 'Spelet går att lägga på hemskärmen. Vill man spela utan nät väljer man Spela utan nät under Spelet i spelmenyn. Då hämtas allt spelet behöver, en fil i taget, och en fil som inte kom fram provas igen. Menyn visar hur mycket som är sparat. Man kan avbryta, och nästa gång fortsätter det där det slutade. Det sparade går också att ta bort.' },
           { icon: 'RefreshCw', title: 'Nya versioner som inte stör', short: 'En ny version byts in i ett lugnt läge, aldrig mitt i en lek.', text: 'En ny version kan läggas ut medan folk spelar. Spelet byter bara i ett lugnt läge, till exempel på startbilden eller när man kommer tillbaka efter en lång stund, aldrig mitt i en lek. Gamla versioners filer sparas, så att en sida som redan är öppen fortsätter att fungera.' },
           { icon: 'Bug', title: 'Felrapporter med hela läget', short: 'Testpiloterna rapporterar fel direkt i spelet.', text: 'Testpiloterna kan rapportera ett fel direkt i spelet. Rapporten får med en skärmbild och hela läget: platsen, klockan, vädret och hur långt man kommit. Adminsidan visar rapporterna och hur många som spelar.' },
@@ -158,10 +181,13 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'Three.js', 'React Three Fiber', 'TypeScript', 'Web Audio', 'Cloudflare Workers', 'Durable Objects', 'R2', 'PWA', 'OpenStreetMap', 'Lantmäteriet', 'Trafiklab', 'Yr'],
     live: { href: 'https://www.hovstaspelet.com', label: 'Spela Hovstaspelet' },
-    accent: '#5b4a9e',
-    accentDark: '#c9b8ff',
-    soft: '#f3e6f0',
-    softDark: '#231d38',
+    // Hovsta IF's colours: green shirts with orange text. Mostly green, orange for the big numbers.
+    accent: '#1d7340',
+    accentDark: '#86d9a4',
+    soft: '#e4f0e6',
+    softDark: '#16261c',
+    highlight: '#c45f08',
+    highlightDark: '#f5a14a',
     shots: HOVSTA,
   },
   {
