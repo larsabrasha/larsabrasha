@@ -84,7 +84,7 @@ export const projects: Project[] = [
         { icon: 'Gauge', title: '60 bilder per sekund i mobilen', text: 'Det som står still slås ihop till få 3D-objekt, och träden ritas många på en gång. Det tunga räknas ut redan när spelet byggs, så mobilen slipper. Hinner enheten ändå inte med, sänker spelet upplösningen och skuggorna.' },
         { icon: 'WifiOff', title: 'Fungerar utan nät', text: 'Spelet går att lägga på hemskärmen och fungerar utan nät efter första besöket.' },
         { icon: 'RefreshCw', title: 'Nya versioner som inte stör', text: 'Jag kan lägga ut en ny version medan folk spelar. Spelet byter bara i ett lugnt läge, till exempel på startbilden eller när man kommer tillbaka efter en lång stund, aldrig mitt i en lek. Gamla versioners filer sparas, så att en sida som redan är öppen fortsätter att fungera.' },
-        { icon: 'Bug', title: 'Felrapporter med hela läget', text: 'Testpiloterna kan rapportera ett fel direkt i spelet. Rapporten får med en skärmbild och hela läget: platsen, klockan, vädret och hur långt man kommit. På adminsidan loggar jag in med en passkey, till exempel Face ID, och ser rapporterna och statistik utan cookies.' },
+        { icon: 'Bug', title: 'Felrapporter med hela läget', text: 'Testpiloterna kan rapportera ett fel direkt i spelet. Rapporten får med en skärmbild och hela läget: platsen, klockan, vädret och hur långt man kommit. På adminsidan ser jag rapporterna och statistik utan cookies.' },
         { icon: 'Palette', title: 'Lite gladare färger', text: 'Varje färg i världen görs lite klarare och ljusare när den ritas, så att byn känns lekfull. Ingen färglista behövde ändras för det.' },
       ],
     },
