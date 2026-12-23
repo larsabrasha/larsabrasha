@@ -320,7 +320,7 @@ export const projects: Project[] = [
     about: [
       'Gospel Presenter är till för små kyrkor. Jag har försökt hålla det enkelt och bara ta med det som behövs en vanlig söndag. Det började som ett program för att visa sångtexter. Nu planerar man också gudstjänsten i det: vem som gör vad och i vilken ordning. Programmet man planerar är det som visas, så inget görs två gånger.',
       'En presentation kan blanda sånger, bibeltexter, bilder, video och bildspel från PowerPoint eller PDF. Den visas på en eller flera skärmar, och datorer och mobiler ser samma sak. Allt fungerar i webbläsaren. Det finns också en skrivbordsapp för Mac, Windows och Linux.',
-      'Första versionen var skriven i C# och Blazor. Sedan skrevs appen om från grunden i TypeScript, så att allt sparas på den egna enheten först och synkas sedan. Den är i beta. Det finns en demo som man kan prova utan konto, och webbappen är öppen för inbjudna kyrkor.',
+      'Första versionen var skriven i C# och Blazor. Sedan skrevs appen om från grunden i TypeScript, så att allt sparas på den egna enheten först och synkas sedan. Den är i beta. Det finns en demo som man kan prova utan konto.',
     ],
     cool: [
       { icon: 'CalendarDays', title: 'Schemat från Excel', text: 'Importera kyrkans kalkylark, så blir varje rad en händelse och varje kolumn en uppgift. En ruta får vara så osäker som "Per??". Appen varnar om två händelser vill ha samma rum.' },
