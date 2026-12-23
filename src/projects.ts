@@ -331,7 +331,6 @@ export const projects: Project[] = [
       { icon: 'Printer', title: 'Klart att skriva ut', text: 'Samma program blir ett körschema för dem som leder och ett programblad för församlingen, på A5.' },
       { icon: 'ClipboardCheck', title: 'CCLI-rapporten fyller sig själv', text: 'Slår kyrkan på det, sparas varje sång med CCLI-nummer som visas i minst tio sekunder. Det fungerar även utan nät, och samma sång räknas bara en gång per dag och presentation.' },
       { icon: 'FileInput', title: 'Läser andras filer', text: 'Sånger från ProPresenter 7 läses direkt ur deras filer. En PDF blir ett bildspel, och skrivbordsappen läser PowerPoint, där varje klick blir en bild.' },
-      { icon: 'Images', title: 'Bilderna tas automatiskt', text: 'Ett verktyg tar skärmdumpar på svenska och engelska, i ljust och mörkt läge, på dator och mobil. Bilderna här kommer därifrån.' },
     ],
     tech: ['React', 'TypeScript', 'Tailwind', 'SQLite', 'Hono', 'Electron', 'Rust', 'Cloudflare'],
     live: { href: 'https://www.gospelpresenter.com/sv/', label: 'Till gospelpresenter.com' },
