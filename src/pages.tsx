@@ -277,7 +277,7 @@ export function Home() {
   return (
     <Document
       title="Lars Arvidsson – projekt"
-      description="Saker jag har byggt på fritiden: ett äventyrsspel om Hovsta, en 3D-app för möbelsnickeri, en pralinbutik, en pianoapp, ett presentationsprogram för kyrkor och en träningslogg."
+      description="Saker jag har byggt på fritiden: ett äventyrsspel om Hovsta, en 3D-app för möbelsnickeri, en pralinbutik, en pianoapp, en musikspelare, ett presentationsprogram för kyrkor och en träningslogg."
       path="/"
       image="/bilder/bygg/01-start.webp"
     >
@@ -557,9 +557,11 @@ export function ProjectPage({ p }: { p: Project }) {
             </p>
             <h1 className="hero-in mt-2 max-w-4xl text-5xl leading-[1.04] font-bold tracking-tight sm:text-7xl">{p.headline}</h1>
             <p className="hero-in mt-5 max-w-2xl text-xl leading-relaxed text-muted">{p.line}</p>
-            <div className="hero-in mt-8">
-              <Buttons p={p} />
-            </div>
+            {(p.live || p.code) && (
+              <div className="hero-in mt-8">
+                <Buttons p={p} />
+              </div>
+            )}
           </section>
 
           {cover && (
