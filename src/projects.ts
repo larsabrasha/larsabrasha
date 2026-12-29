@@ -229,7 +229,7 @@ export const projects: Project[] = [
     id: 'praliner',
     name: 'Praliner',
     headline: 'Praliner du kan snurra.',
-    line: 'Beställ från Madde, och spela labyrint med en kompis medan du väntar.',
+    line: 'Snart kan du beställa från Madde. Spela labyrint med en kompis medan du väntar.',
     summary:
       'Beställningssidan för Maddes praliner. Man väljer smaker, ser priset direkt och skickar beställningen. Pralinerna är ritade i 3D, går att snurra och ställa på bordet med AR, och det finns en labyrint för två.',
     about: [
