@@ -337,7 +337,7 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 /** The steps on the AI page, in order. The prompts are Lars's own, from real chats. */
-const AI_STEPS: { title: string; text: ReactNode; prompts: string[] }[] = [
+const AI_STEPS: { title: string; text: ReactNode; prompts: string[]; shot?: Shot }[] = [
   {
     title: 'Jag säger vad jag vill',
     text: 'Det räcker ofta med en mening. Ibland är det en skärmbild på något som ser fel ut.',
@@ -373,10 +373,119 @@ const AI_STEPS: { title: string; text: ReactNode; prompts: string[] }[] = [
       </>
     ),
     prompts: ['Merga när den är klar.', 'Något som väntar på mig?'],
+    shot: projects.find((p) => p.id === 'larsmusic')?.shots.find((s) => s.src.includes('06-hogtalare-mobil')),
   },
 ]
 
-/** How Lars works with AI: the steps as a numbered flow, then what he uses and what he keeps for himself. */
+/** The AI page's one accent colour, for the diagram. --soft stays the site's own. */
+const AI_ACCENT = {
+  '--accent-light': '#0b6a62',
+  '--accent-dark': '#5fc4b8',
+  '--soft-light': '#e8e5df',
+  '--soft-dark': '#22201d',
+} as CSSProperties
+
+/** A box in the flow diagram, centred on x, y. */
+function FlowNode({ x, y, w, h, label }: { x: number; y: number; w: number; h: number; label: string }) {
+  return (
+    <>
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx="18" className="fill-panel stroke-line dark:fill-line" />
+      <text x={x} y={y} dy="0.35em" textAnchor="middle" className="fill-ink text-[20px] font-semibold">
+        {label}
+      </text>
+    </>
+  )
+}
+
+/** An arrow in the flow diagram. The heads are open, like the icons'. */
+function FlowArrow({ d, head, both = false, accent = false }: { d: string; head: string; both?: boolean; accent?: boolean }) {
+  return (
+    <path
+      d={d}
+      fill="none"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      className={accent ? 'stroke-accent' : 'stroke-muted'}
+      markerEnd={`url(#${head})`}
+      markerStart={both ? `url(#${head})` : undefined}
+    />
+  )
+}
+
+/** Each drawing has its own arrowheads: a marker inside a hidden svg does not draw. */
+function FlowHeads({ id }: { id: string }) {
+  return (
+    <defs>
+      {[id, `${id}-accent`].map((name) => (
+        <marker key={name} id={name} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path
+            d="M3 1 8.5 5 3 9"
+            fill="none"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={name === id ? 'stroke-muted' : 'stroke-accent'}
+          />
+        </marker>
+      ))}
+    </defs>
+  )
+}
+
+/** Who talks to whom: Lars, the bot and the agents. Drawn lying down on wide screens and standing on narrow ones. */
+function FlowDiagram() {
+  return (
+    <div
+      role="img"
+      aria-label="Bild av flödet: Jag säger till boten vad jag vill, och boten kommer tillbaka med frågor och resultat. Boten och tre agenter pratar med varandra."
+      className="rounded-[1.75rem] bg-soft px-5 py-8 md:p-10"
+    >
+      <svg viewBox="0 0 760 270" className="mx-auto hidden w-full max-w-3xl md:block" aria-hidden="true">
+        <FlowHeads id="pil" />
+        <FlowArrow d="M140 123H308" head="pil" />
+        <text x="224" y="108" textAnchor="middle" className="fill-muted text-[16px]">
+          vad jag vill
+        </text>
+        <FlowArrow d="M308 147H140" head="pil-accent" accent />
+        <text x="224" y="173" textAnchor="middle" className="fill-accent text-[16px]">
+          frågor och resultat
+        </text>
+        <FlowArrow d="M468 117C550 117 538 35 620 35" head="pil" both />
+        <FlowArrow d="M468 135H620" head="pil" both />
+        <FlowArrow d="M468 153C550 153 538 235 620 235" head="pil" both />
+        <FlowNode x={66} y={135} w={130} h={72} label="Jag" />
+        <FlowNode x={388} y={135} w={140} h={72} label="Boten" />
+        {[35, 135, 235].map((y) => (
+          <FlowNode key={y} x={694} y={y} w={130} h={64} label="Agent" />
+        ))}
+      </svg>
+      <svg viewBox="0 0 320 404" className="mx-auto w-full max-w-xs md:hidden" aria-hidden="true">
+        <FlowHeads id="pil-ner" />
+        <FlowArrow d="M146 74V164" head="pil-ner" />
+        <text x="130" y="125" textAnchor="end" className="fill-muted text-[18px]">
+          vad jag vill
+        </text>
+        <FlowArrow d="M174 164V74" head="pil-ner-accent" accent />
+        <text x="190" y="114" className="fill-accent text-[18px]">
+          frågor och
+          <tspan x="190" dy="22">
+            resultat
+          </tspan>
+        </text>
+        <FlowArrow d="M140 248C140 298 50 282 50 334" head="pil-ner" both />
+        <FlowArrow d="M160 248V334" head="pil-ner" both />
+        <FlowArrow d="M180 248C180 298 270 282 270 334" head="pil-ner" both />
+        <FlowNode x={160} y={33} w={140} h={64} label="Jag" />
+        <FlowNode x={160} y={206} w={140} h={64} label="Boten" />
+        {[50, 160, 270].map((x) => (
+          <FlowNode key={x} x={x} y={373} w={96} h={58} label="Agent" />
+        ))}
+      </svg>
+    </div>
+  )
+}
+
+/** How Lars works with AI: a picture of the flow, the steps as a numbered flow, then what he uses and what he keeps for himself. */
 export function AiPage() {
   return (
     <Document
@@ -394,7 +503,11 @@ export function AiPage() {
           </p>
         </section>
 
-        <ol className="mx-auto mt-16 max-w-6xl px-5 sm:mt-24 sm:px-8">
+        <section className="mx-auto mt-12 max-w-6xl px-5 sm:mt-16 sm:px-8" style={AI_ACCENT}>
+          <FlowDiagram />
+        </section>
+
+        <ol className="mx-auto mt-16 max-w-6xl px-5 sm:mt-20 sm:px-8">
           {AI_STEPS.map((step, i) => (
             <li key={step.title} className="relative flex gap-5 pb-12 last:pb-0 sm:gap-8 sm:pb-16">
               {/* The line down to the next number. */}
@@ -402,16 +515,23 @@ export function AiPage() {
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-panel font-semibold ring-1 ring-line">{i + 1}</span>
               <div className="reveal min-w-0 flex-1 pt-1.5 lg:grid lg:grid-cols-[20rem_1fr] lg:gap-8">
                 <h2 className="text-2xl leading-tight font-bold tracking-tight">{step.title}</h2>
-                <div className="mt-3 max-w-2xl lg:mt-0">
-                  <p className="text-lg leading-relaxed text-muted">{step.text}</p>
-                  {/* What Lars writes, as small chat bubbles. */}
-                  <ul className="mt-5 flex flex-col items-start gap-2">
-                    {step.prompts.map((prompt) => (
-                      <li key={prompt}>
-                        <blockquote className="rounded-2xl rounded-bl-sm bg-soft px-4 py-2 text-[0.9375rem] leading-snug text-pretty ring-line dark:ring-1">{prompt}</blockquote>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="mt-3 max-w-2xl sm:flex sm:items-start sm:gap-10 lg:mt-0">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-lg leading-relaxed text-muted">{step.text}</p>
+                    {/* What Lars writes, as small chat bubbles. */}
+                    <ul className="mt-5 flex flex-col items-start gap-2">
+                      {step.prompts.map((prompt) => (
+                        <li key={prompt}>
+                          <blockquote className="rounded-2xl rounded-bl-sm bg-soft px-4 py-2 text-[0.9375rem] leading-snug text-pretty ring-line dark:ring-1">{prompt}</blockquote>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  {step.shot && (
+                    <div className="mt-8 w-40 shrink-0 sm:mt-1">
+                      <Frame shot={step.shot} />
+                    </div>
+                  )}
                 </div>
               </div>
             </li>
