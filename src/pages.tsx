@@ -366,7 +366,7 @@ const AI_STEPS: { title: string; text: ReactNode; prompts: string[]; shot?: Shot
     prompts: ['Det ska vara smooooth.', 'Hur hade Apple gjort? Har du några förslag?', 'Strunta i det med låsskärmen. Det verkar inte funka så bra.'],
   },
   {
-    title: 'Det går ut',
+    title: 'Det publiceras',
     text: (
       <>
         <TextLink href="/projekt/larsmusic/">Min musikspelare</TextLink> fick över 130 ändringar på en vecka på det sättet.
