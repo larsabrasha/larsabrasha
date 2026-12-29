@@ -349,7 +349,7 @@ const AI_STEPS: { title: string; text: ReactNode; prompts: string[] }[] = [
   },
   {
     title: 'En bot tar emot',
-    text: 'Jag har en bot för varje område: mina egna projekt, den här hemsidan och till och med altanen jag planerar. Boten minns vad jag har bestämt förut. Den skriver uppdraget, startar nya agenter själv och pratar med dem medan de jobbar. När jag behöver svara på något eller förtydliga något säger den till.',
+    text: 'Jag har en bot för varje område, till och med för altanen jag planerar. Den minns vad jag har bestämt, startar nya agenter själv och pratar med dem medan de jobbar. När jag behöver svara eller förtydliga något säger den till.',
     prompts: ['Gör först en plan för det vi ska bygga, så jag kan tycka till innan vi kommit för långt.'],
   },
   {
