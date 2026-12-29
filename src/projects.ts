@@ -107,9 +107,9 @@ export const projects: Project[] = [
     headline: 'Någon flög över kullarna i natt.',
     line: 'Ett gratis äventyr i 3D om Hovsta, i webbläsaren.',
     summary:
-      'Ett spel om Hovsta, en by utanför Örebro, byggt av riktiga kartdata. Bussarna går efter tidtabellen, vädret kommer från Yr och solen går ner när den gör det på riktigt. Spelet släpps den 23 oktober 2026.',
+      'Ett spel om Hovsta, en by utanför Örebro, byggt av riktiga kartdata. Bussarna går efter tidtabellen, vädret kommer från Yr och solen går ner när den gör det på riktigt. Spelet släpptes den 23 oktober 2026.',
     about: [
-      'Någon flög över kullarna i natt, och ingen vet vem. Så börjar Hovstaspelet, ett gratis spel där man går runt i Hovsta som det ser ut på riktigt. Det släpps fredag 23 oktober 2026, precis när höstlovet börjar.',
+      'Någon flög över kullarna i natt, och ingen vet vem. Så börjar Hovstaspelet, ett gratis spel där man går runt i Hovsta som det ser ut på riktigt. Det släpptes fredag 23 oktober 2026, precis när höstlovet började.',
       'Man känner igen sig överallt: sin gata, sitt hus, busskuren och Hovsta Livs. Femman går efter den riktiga tidtabellen, och den som spelar fritt har samma väder som utanför fönstret. I spelets mobil finns parodier på Facebookgrupperna Vi i Hovsta och Miljöboden Hovsta, med inlägg som de flesta Hovstabor känner igen. Vid parkeringen i centrum står en skylt för easymoneyPARK, som tar betalt även när man står still. Och en robotgräsklippare har rymt och klipper Tilldals.',
       'Den som vill kan lösa gåtan tillsammans med kompisen Holger. Äventyret är en hel berättelse, från morgon till kväll i spelet. Man letar ledtrådar i byn, från biblioteket till A-planen, och slår straffar mot Hovsta IF:s målvakt på vägen. Spelet sparar av sig självt, så man kan spela en stund i taget och fortsätta en annan dag. Den som hellre vill kan bara gå runt och titta.',
       'Spelet passar alla åldrar, och det finns inget våld och inget grovt språk. Det är gratis, utan reklam och utan inloggning, och ingen som spelar kan spåras. Man spelar direkt i webbläsaren, på mobilen eller datorn. Hovstaspelet är gjort av några Hovstabor, utan vinstintresse. Det första som byggdes var en karta i 3D, den 14 oktober.',
@@ -149,7 +149,7 @@ export const projects: Project[] = [
         intro: 'Lös gåtan med Holger i Äventyr, eller gå vart du vill i Lek fritt.',
         cards: [
           { icon: 'Smartphone', title: 'En telefon i fickan', short: 'Figuren har en egen telefon med grupper, meddelanden och appar.', text: 'Figuren har en egen telefon. Där finns grannarnas grupper Vi i Hovsta och Miljöboden Hovsta, meddelanden från Holger och en app som visar var katten Sigge är.' },
-          { icon: 'QrCode', title: 'QR-koder i den riktiga byn', short: 'En ny kod i byn varje dag i åtta dagar.', text: 'Från släppet kommer en ny QR-kod upp i Hovsta varje dag i åtta dagar. Den som skannar koden får en överraskning i spelet.' },
+          { icon: 'QrCode', title: 'QR-koder i den riktiga byn', short: 'En ny kod i byn varje dag i åtta dagar.', text: 'De första åtta dagarna kom det upp en ny QR-kod i Hovsta varje dag. Den som skannar koden får en överraskning i spelet.' },
           { icon: 'Search', title: 'Fyrtio borttappade saker', short: 'Fyrtio saker är utplacerade för hand runt byn.', text: 'Fotbollar på tak, vantar och nycklar är utplacerade för hand runt byn. Varje sak kräver ett litet trick, till exempel att hoppa rätt, ta bussen dit eller vänta tills det blir mörkt.' },
           { icon: 'Bitcoin', title: 'Byns egen valuta', short: 'Plocka kottar och hyr en cykel för dem.', text: 'I Hovsta betalar man med KottCoin, alltså kottar. Man plockar dem vid skogsstigarna och hyr en cykel för dem i mobilen. Kursen rasar när Sigge sover hela förmiddagen, men kursen tar aldrig några kottar från en.' },
           { icon: 'Sparkles', title: 'Små saker att upptäcka', short: 'En rymd gräsklippare, skyltar i skogen och mycket mer.', text: 'En robotgräsklippare har rymt och klipper Tilldals. Skyltarna i Hässlebyskogen har riktiga fakta om naturreservatet. Folket i byn är där klockan säger, precis som bussarna. Bilderna från fotoläget sparas med plats, som riktiga foton, och berättarrösten är inspelad på riktigt, aldrig en datorröst.' },
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     headline: 'Se möbeln innan du sågar.',
     line: 'Rita i 3D, få kaplistan och ställ möbeln i rummet med AR.',
     summary:
-      'Jag snickrar en del och ville se möbeln innan jag sågar. I Bygg ritar jag delarna i 3D, får ut en kaplista och kan ställa möbeln i rummet med AR innan jag sågar.',
+      'Jag snickrar en del och ville se möbeln innan jag sågar. I Bygg ritar jag delarna i 3D, får ut en kaplista och kan ställa möbeln i rummet med AR.',
     about: [
       'Varje del börjar som en rektangel som man drar upp till en bräda. Man kan välja träslag och se möbeln med ådring och skuggor. Det är oftast då jag märker att något är för tjockt eller sitter fel.',
       'Ur modellen räknar Bygg fram kaplistan och en sågplan, alltså hur delarna kan placeras på brädorna. Modellerna sparas i webbläsaren och synkas med en server jag kör själv, så appen fungerar även utan nät.',
@@ -231,7 +231,7 @@ export const projects: Project[] = [
     headline: 'Praliner du kan snurra.',
     line: 'Beställ från Madde, och spela labyrint med en kompis medan du väntar.',
     summary:
-      'Beställningssidan för Maddes praliner. Man väljer smaker, ser priset direkt och skickar beställningen. Pralinerna är ritade i 3D, går att snurra och ställa på bordet med AR, och det finns en labyrint som man kan spela två.',
+      'Beställningssidan för Maddes praliner. Man väljer smaker, ser priset direkt och skickar beställningen. Pralinerna är ritade i 3D, går att snurra och ställa på bordet med AR, och det finns en labyrint för två.',
     about: [
       'Madde gör praliner för hand och behövde ett sätt att ta emot beställningar. Man väljer minst fyra av varje smak, och totalen fyller askar om 8 och 12. Priset räknas ut medan man väljer. Betalningen sker vid sidan av sajten, och Madde bockar av den på en adminsida.',
       'Utseendet bygger på hennes affisch. Pralinerna är inga foton. De ritas i 3D i webbläsaren, och mönstren är gjorda för att likna de riktiga.',
@@ -323,7 +323,7 @@ export const projects: Project[] = [
       'Appen är bara till för oss hemma, så den går inte att prova här. Albumen och rummen på bilderna är påhittade.',
     ],
     cool: [
-      { icon: 'Speaker', title: 'Musik i flera rum', text: 'Välj vilka Sonos-högtalare som ska spela ihop, och ställ volymen för varje rum eller för hela gruppen. Varje rum har en högsta volym, så att man inte råkar höja för mycket.' },
+      { icon: 'Speaker', title: 'Musik i flera rum', text: 'Välj vilka Sonos-högtalare som ska spela ihop, och ställ volymen för varje rum eller för hela gruppen. Varje rum har en maxvolym, så att man inte råkar höja för mycket.' },
       { icon: 'Palette', title: 'Sidan får omslagets färger', text: 'Servern letar fram färgerna i varje omslag, och albumets sida får samma färger. Texten ska alltid gå att läsa. Räcker inte kontrasten gör servern bakgrunden lite mörkare eller ljusare.' },
       { icon: 'GalleryHorizontalEnd', title: 'Cover Flow är tillbaka', text: 'Bläddra bland albumen i 3D, som på en gammal iPod. Nya webbläsare vrider omslagen själva medan man sveper, så det flyter även när appen har annat att göra.' },
       { icon: 'BookOpen', title: 'Häftet är med', text: 'Medan skivan spelar kan man bläddra i häftet, följa med i texten och se vilka som spelar på den. Servern letar upp det på nätet, till exempel i den öppna databasen MusicBrainz. Allt finns inte för alla skivor.' },
@@ -343,7 +343,7 @@ export const projects: Project[] = [
       { src: '/bilder/larsmusic/05-hafte.webp', width: 2880, height: 1800, frame: 'browser', caption: 'Häftet bredvid låten som spelas' },
       { src: '/bilder/larsmusic/06-hogtalare-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Högtalarna, två rum spelar ihop' },
       { src: '/bilder/larsmusic/07-text-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Texten följer med i låten' },
-      { src: '/bilder/larsmusic/08-utan-nat-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Utan nät går det nedladdade att spela' },
+      { src: '/bilder/larsmusic/08-utan-nat-mobil.webp', width: 780, height: 1688, frame: 'phone', caption: 'Nedladdad musik går att spela utan nät' },
     ],
   },
   {
@@ -354,7 +354,7 @@ export const projects: Project[] = [
     summary:
       'Ett program för kyrkor som planerar gudstjänsten och visar sångtexter, bibelord och bildspel på storbilden. Det är gratis och öppen källkod.',
     about: [
-      'Gospel Presenter är till för små kyrkor. Jag har försökt hålla det enkelt och bara ta med det som behövs en vanlig söndag. Det började som ett program för att visa sångtexter. Nu planerar man också gudstjänsten i det: vem som gör vad och i vilken ordning. Programmet man planerar är det som visas, så inget görs två gånger.',
+      'Gospel Presenter är till för små kyrkor. Jag har försökt hålla det enkelt och bara ta med det som behövs en vanlig söndag. Det började som ett program för att visa sångtexter. Nu planerar man också gudstjänsten i det: vem som gör vad och i vilken ordning. Det man planerar är också det som visas, så inget görs två gånger.',
       'En presentation kan blanda sånger, bibeltexter, bilder, video och bildspel från PowerPoint eller PDF. Den visas på en eller flera skärmar, och datorer och mobiler ser samma sak. Allt fungerar i webbläsaren. Det finns också en skrivbordsapp för Mac, Windows och Linux.',
       'Första versionen var skriven i C# och Blazor. Sedan skrevs appen om från grunden i TypeScript, så att allt sparas på den egna enheten först och synkas sedan. Den är i beta. Det finns en demo som man kan prova utan konto.',
     ],
@@ -362,7 +362,7 @@ export const projects: Project[] = [
       { icon: 'CalendarDays', title: 'Schemat från Excel', text: 'Importera kyrkans kalkylark, så blir varje rad en händelse och varje kolumn en uppgift. En ruta får vara så osäker som "Per??". Appen varnar om två händelser vill ha samma rum.' },
       { icon: 'MonitorSmartphone', title: 'Mobilen som fjärrkontroll', text: 'Styr presentationen från mobilen, och anslut en tv eller projektor med en kod på sex siffror. Mobilen säger alltid exakt vart man ska, till exempel "sång 2, del 3", aldrig bara "nästa".' },
       { icon: 'Smartphone', title: 'Sångtexten i mobilen', text: 'Församlingen kan skanna en QR-kod och följa texten i sina egna mobiler, utan konto. Musikerna kan göra likadant.' },
-      { icon: 'WifiOff', title: 'Klarar att nätet dör', text: 'Spara presentationen i förväg, så visar datorn allt på sina skärmar även om nätet går ner. Ändringarna synkas när det är tillbaka.' },
+      { icon: 'WifiOff', title: 'Fungerar även om nätet dör', text: 'Spara presentationen i förväg, så visar datorn allt på sina skärmar även om nätet går ner. Ändringarna synkas när det är tillbaka.' },
       { icon: 'BookOpen', title: 'Bibeln på ett ögonblick', text: 'Skriv "Joh 3:16" eller bläddra, så kommer verserna upp. Kyrkan lägger själv in de översättningar den har rätt att använda.' },
       { icon: 'Printer', title: 'Klart att skriva ut', text: 'Samma program blir ett körschema för dem som leder och ett programblad för församlingen, på A5.' },
       { icon: 'ClipboardCheck', title: 'CCLI-rapporten fyller sig själv', text: 'Slår kyrkan på det, sparas varje sång med CCLI-nummer som visas i minst tio sekunder. Det fungerar även utan nät, och samma sång räknas bara en gång per dag och presentation.' },
@@ -399,7 +399,7 @@ export const projects: Project[] = [
     cool: [
       { icon: 'PartyPopper', title: 'Bara beröm', text: 'Appen räknar det man har gjort, aldrig det man har missat. Inga streaks bryts. Den firar första passet, jämna tal och veckans mål, och välkomnar den som kommer tillbaka efter ett uppehåll.' },
       { icon: 'WifiOff', title: 'Nätet är valfritt', text: 'Allt sparas först i telefonen och skickas när det finns nät. Ett helt pass skickas på en gång, så det blir aldrig halvsparat.' },
-      { icon: 'Smartphone', title: 'Känns som iOS', text: 'Knapparna ser ut som glas, och sidorna glider in och ut som i en iPhone-app. Man drar ner ark för att stänga dem och sveper bort rader. Inget UI-bibliotek används.' },
+      { icon: 'Smartphone', title: 'Känns som iOS', text: 'Knapparna ser ut som glas, och sidorna glider in och ut som i en iPhone-app. Man drar ner en panel för att stänga den och sveper bort rader. Inget UI-bibliotek används.' },
       { icon: 'ChartLine', title: 'Grafer som i Hälsa', text: 'Graferna fungerar som i Apples Hälsa-app. Dra fingret över grafen, så syns värdet stort ovanför.' },
       { icon: 'Dumbbell', title: '302 övningar med bild', text: 'Varje övning kan ha en teckning, utvald för att synas bra även i liten storlek. Ett pass hämtar sina bilder i förväg, så de finns i gymmet utan nät.' },
     ],

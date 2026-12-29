@@ -369,7 +369,7 @@ const AI_STEPS: { title: string; text: ReactNode; prompts: string[]; shot?: Shot
     title: 'Det publiceras',
     text: (
       <>
-        <TextLink href="/projekt/larsmusic/">Min musikspelare</TextLink> fick över 130 ändringar på en vecka på det sättet.
+        På det sättet fick <TextLink href="/projekt/larsmusic/">min musikspelare</TextLink> över 130 ändringar på en vecka.
       </>
     ),
     prompts: ['Merga när den är klar.', 'Något som väntar på mig?'],
@@ -549,13 +549,13 @@ export function AiPage() {
 
         <section className="mx-auto mt-20 grid max-w-6xl gap-5 px-5 sm:px-8 lg:grid-cols-2">
           <div className="reveal rounded-[1.75rem] bg-soft p-7 sm:p-10">
-            <h2 className="text-3xl font-bold tracking-tight">Det jag inte lämnar ifrån mig</h2>
+            <h2 className="text-3xl font-bold tracking-tight">Det här bestämmer jag själv</h2>
             <p className="mt-4 text-lg leading-relaxed text-ink/85">Vad som ska byggas, hur det ska kännas och när det är bra nog.</p>
           </div>
           <div className="reveal rounded-[1.75rem] bg-soft p-7 sm:p-10">
             <h2 className="text-3xl font-bold tracking-tight">Det går inte alltid rätt</h2>
             <p className="mt-4 text-lg leading-relaxed text-ink/85">
-              Claude gissar ibland. När musikspelaren skulle likna Apple Music blev en knapp fel, tills jag skickade en skärmbild på hur den ska se ut. Därför ber jag
+              Claude gissar ibland. När musikspelaren skulle likna Apple Music blev en knapp fel. Den blev rätt först när jag skickade en skärmbild. Därför ber jag
               alltid att få veta vad som är osäkert.
             </p>
           </div>
