@@ -286,7 +286,8 @@ export function Home() {
         <section className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-24">
           <h1 className="hero-in max-w-4xl text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl">Lite saker jag har byggt.</h1>
           <p className="hero-in mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-            Jag tycker om att skapa saker. Numera kommer jag med idéer och instruktioner, och sedan kodar Claude.
+            Jag tycker om att skapa saker. Numera kommer jag med idéer och instruktioner, och sedan kodar Claude.{' '}
+            <TextLink href="/ai/">Så går det till</TextLink>
           </p>
         </section>
         <h2 id="projekt" className="sr-only">
@@ -320,6 +321,131 @@ export function Home() {
             ))}
           </ul>
         </section>
+      </main>
+      <Footer />
+    </Document>
+  )
+}
+
+/** A link inside running text. */
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className="text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink">
+      {children}
+    </a>
+  )
+}
+
+/** The steps on the AI page, in order. The prompts are Lars's own, from real chats. */
+const AI_STEPS: { title: string; text: ReactNode; prompts: string[] }[] = [
+  {
+    title: 'Jag säger vad jag vill',
+    text: 'Det räcker ofta med en mening. Ibland är det en skärmbild på något som ser fel ut.',
+    prompts: [
+      'Vi borde lägga till en sida om min musikspelare på min hemsida.',
+      'Man ska kunna spela på fler Sonos-högtalare samtidigt.',
+      'När man sveper bakåt så sveps det två gånger, typ.',
+    ],
+  },
+  {
+    title: 'En bot tar emot',
+    text: 'Jag har en bot för varje område: mina egna projekt, den här hemsidan och till och med altanen jag planerar. Boten minns vad jag har bestämt förut. Den skriver uppdraget och lämnar det vidare.',
+    prompts: ['Gör först en plan för det vi ska bygga, så jag kan tycka till innan vi kommit för långt.'],
+  },
+  {
+    title: 'En annan agent bygger',
+    text: 'Den jobbar i en egen kopia av koden, så flera kan hålla på samtidigt utan att krocka. Den kör testerna och öppnar sidan i en webbläsare innan den säger att den är klar.',
+    prompts: [
+      'Testkör det här med olika hattar, alltså olika synsätt, och se om du hittar några konstiga hinder.',
+      'Testa med väldigt låg volym, för vi sover nu.',
+    ],
+  },
+  {
+    title: 'Jag tittar och bestämmer',
+    text: 'Jag läser mindre kod än förr. I stället vill jag se att det fungerar, och få veta vad som inte är testat. Sedan säger jag ja, nej eller "tona ner det där".',
+    prompts: ['Det ska vara smooooth.', 'Hur hade Apple gjort? Har du några förslag?', 'Strunta i det med låsskärmen. Det verkar inte funka så bra.'],
+  },
+  {
+    title: 'Det går ut',
+    text: (
+      <>
+        <TextLink href="/projekt/larsmusic/">Min musikspelare</TextLink> fick över 130 ändringar på en vecka på det sättet.
+      </>
+    ),
+    prompts: ['Merga när den är klar.', 'Något som väntar på mig?'],
+  },
+]
+
+/** How Lars works with AI: the steps as a numbered flow, then what he uses and what he keeps for himself. */
+export function AiPage() {
+  return (
+    <Document
+      title="Jag har idéerna. Claude kodar. · Lars Arvidsson"
+      description="Förr skrev jag koden själv. Nu säger jag vad jag vill ha, tittar på resultatet och säger vad som ska ändras."
+      path="/ai/"
+      image="/bilder/larsmusic/01-hem.webp"
+    >
+      <Header back />
+      <main>
+        <section className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-16">
+          <h1 className="hero-in max-w-4xl text-5xl leading-[1.04] font-bold tracking-tight text-balance sm:text-7xl">Jag har idéerna. Claude kodar.</h1>
+          <p className="hero-in mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
+            Förr skrev jag koden själv. Nu säger jag vad jag vill ha, tittar på resultatet och säger vad som ska ändras.
+          </p>
+        </section>
+
+        <ol className="mx-auto mt-16 max-w-6xl px-5 sm:mt-24 sm:px-8">
+          {AI_STEPS.map((step, i) => (
+            <li key={step.title} className="relative flex gap-5 pb-12 last:pb-0 sm:gap-8 sm:pb-16">
+              {/* The line down to the next number. */}
+              {i < AI_STEPS.length - 1 && <span className="absolute top-11 bottom-0 left-[calc(1.375rem-0.5px)] w-px bg-line" aria-hidden="true" />}
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-panel font-semibold ring-1 ring-line">{i + 1}</span>
+              <div className="reveal min-w-0 flex-1 pt-1.5 lg:grid lg:grid-cols-[20rem_1fr] lg:gap-8">
+                <h2 className="text-2xl leading-tight font-bold tracking-tight">{step.title}</h2>
+                <div className="mt-3 max-w-2xl lg:mt-0">
+                  <p className="text-lg leading-relaxed text-muted">{step.text}</p>
+                  {/* What Lars writes, as small chat bubbles. */}
+                  <ul className="mt-5 flex flex-col items-start gap-2">
+                    {step.prompts.map((prompt) => (
+                      <li key={prompt}>
+                        <blockquote className="rounded-2xl rounded-bl-sm bg-soft px-4 py-2 text-[0.9375rem] leading-snug text-pretty ring-line dark:ring-1">{prompt}</blockquote>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <section className="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
+          <h2 className="text-3xl font-bold tracking-tight">Det här använder jag just nu</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            <TextLink href="https://orca.dev/">Orca</TextLink>, en app där flera agenter kan jobba samtidigt. Jag har den på datorn och i telefonen, så jag kan
+            svara och bestämma var jag än är. Agenterna är <TextLink href="https://claude.com/product/claude-code">Claude Code</TextLink> med modellen Opus 5.6.
+          </p>
+          <p className="mt-4 text-sm text-muted">December 2026</p>
+        </section>
+
+        <section className="mx-auto mt-20 grid max-w-6xl gap-5 px-5 sm:px-8 lg:grid-cols-2">
+          <div className="reveal rounded-[1.75rem] bg-soft p-7 sm:p-10">
+            <h2 className="text-3xl font-bold tracking-tight">Det jag inte lämnar ifrån mig</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink/85">Vad som ska byggas, hur det ska kännas och när det är bra nog.</p>
+          </div>
+          <div className="reveal rounded-[1.75rem] bg-soft p-7 sm:p-10">
+            <h2 className="text-3xl font-bold tracking-tight">Det går inte alltid rätt</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink/85">
+              Claude gissar ibland. När musikspelaren skulle likna Apple Music blev en knapp fel, tills jag skickade en skärmbild på hur den ska se ut. Därför ber jag
+              alltid att få veta vad som är osäkert.
+            </p>
+          </div>
+        </section>
+
+        <p className="mx-auto mt-16 max-w-6xl px-5 text-muted sm:px-8">
+          <span className="block max-w-2xl leading-relaxed">
+            Jag använder AI på jobbet också. Den här sidan är gjord på samma sätt som allt annat här: jag bad om den, och Claude skrev den.
+          </span>
+        </p>
       </main>
       <Footer />
     </Document>
